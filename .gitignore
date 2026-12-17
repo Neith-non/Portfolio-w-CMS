@@ -1,0 +1,4 @@
+*.sql
+!portfolio.sql
+.env
+.env.local
