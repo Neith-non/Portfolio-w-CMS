@@ -1,0 +1,293 @@
+:root {
+    --bg: #022954;
+    --panel: #0b3765;
+    --line: #505a74;
+    --text: #eaebfe;
+    --muted: #b0b8ce;
+    --accent: #354c7c;
+    --danger: #b44d61;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px "Space Grotesk", Arial, sans-serif;
+}
+
+a {
+    color: var(--text);
+}
+
+.cms-body {
+    max-width: 1180px;
+    margin: auto;
+    padding: 30px 24px;
+}
+
+.cms-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 30px;
+}
+
+.cms-header h1,
+.login-card h1 {
+    font: 700 42px "Syne", Arial, sans-serif;
+    margin: 0;
+}
+
+.cms-header nav {
+    display: flex;
+    gap: 18px;
+}
+
+.cms-header nav a {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .1em;
+}
+
+.eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    color: var(--muted);
+}
+
+.editor-section {
+    background: rgba(53, 76, 124, .3);
+    border: 1px solid rgba(176, 184, 206, .2);
+    padding: 25px;
+    margin-bottom: 28px;
+}
+
+.editor-section summary {
+    cursor: pointer;
+    list-style: none;
+    font: 700 26px "Syne", Arial, sans-serif;
+}
+
+.editor-section summary::-webkit-details-marker {
+    display: none;
+}
+
+.editor-section summary:before {
+    content: "+";
+    display: inline-block;
+    width: 28px;
+    color: var(--muted);
+}
+
+.editor-section[open] summary:before {
+    content: "−";
+}
+
+.editor-section[open] summary {
+    margin-bottom: 22px;
+}
+
+.editor-section h3 {
+    margin-top: 28px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+label.wide {
+    grid-column: 1 / -1;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 11px;
+    background: #02264b;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font: 14px inherit;
+}
+
+input[type=file] {
+    padding: 8px;
+}
+
+small {
+    font-size: 11px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+button {
+    padding: 10px 15px;
+    background: var(--text);
+    border: 0;
+    color: var(--bg);
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+}
+
+button:hover:not(:disabled) {
+    background: var(--muted);
+}
+
+button.secondary {
+    background: rgba(53, 76, 124, .65);
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+button.secondary:hover:not(:disabled) {
+    background: var(--accent);
+}
+
+button.danger {
+    background: var(--danger);
+    color: var(--text);
+}
+
+button.danger:hover:not(:disabled) {
+    background: #c85c71;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.record-list {
+    display: grid;
+    gap: 15px;
+}
+
+.record-card {
+    background: rgba(2, 41, 84, .5);
+    border: 1px solid var(--line);
+    padding: 16px;
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(80, 90, 116, .45);
+}
+
+.record-header span {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+}
+
+.record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.record-actions button {
+    margin-top: 0;
+}
+
+.record-card.compact {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.record-card.compact label {
+    flex: 1;
+    min-width: 150px;
+}
+
+.record-card.compact button {
+    margin: 0;
+}
+
+.notice,
+.error {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--muted);
+}
+
+.error {
+    border-color: #e77b8a;
+    color: #ffb2bd;
+}
+
+.login-card {
+    max-width: 430px;
+    margin: 15vh auto;
+    background: rgba(53, 76, 124, .4);
+    padding: 35px;
+    border: 1px solid var(--line);
+}
+
+.login-card form {
+    display: grid;
+    gap: 12px;
+}
+
+.login-card a {
+    display: block;
+    margin-top: 20px;
+}
+
+@media (max-width: 680px) {
+    .cms-header {
+        display: block;
+    }
+
+    .cms-header nav {
+        margin-top: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    label.wide {
+        grid-column: auto;
+    }
+
+    .cms-header h1 {
+        font-size: 34px;
+    }
+}

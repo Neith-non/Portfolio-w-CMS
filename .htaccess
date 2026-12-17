@@ -1,0 +1,5 @@
+RewriteEngine On
+
+# Send the domain root to the public portfolio page.
+DirectoryIndex index.php
+RewriteRule ^$ portfolio/ [R=302,L]
