@@ -4,9 +4,9 @@ USE neithan_portfolio;
 -- Table for Skills
 CREATE TABLE skills (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    category VARCHAR(50) NOT NULL, -- e.g., 'Languages', 'Backend & DB', 'Frontend', 'Core Stats'
+    category VARCHAR(50) NOT NULL,
     name VARCHAR(50) NOT NULL,
-    level INT NOT NULL -- 1 to 10
+    level INT NOT NULL
 );
 
 -- Table for Projects
